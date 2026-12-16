@@ -8,7 +8,7 @@
   <title>Seed.ai — Grow with confidence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/scan.css" />
@@ -16,7 +16,7 @@
 <body>
   <div class="app-shell">
     <aside class="rail" aria-label="Main navigation">
-      <a class="brand-mark" href="#home" aria-label="Seed.ai home"><span>✳</span></a>
+      <a class="brand-mark" href="#home" aria-label="Seed.ai home"><img src="/assets/brand-leaf.svg" alt="" /></a>
       <nav class="rail-nav">
         <button class="nav-btn active" data-page="home" title="Home"><img src="/assets/icon-home.svg" alt=""/><span class="nav-label">Home</span></button>
         <button class="nav-btn" data-page="scan" title="Scanner"><img src="/assets/icon-scan.svg" alt=""/><span class="nav-label">Scanner</span></button>
@@ -24,21 +24,21 @@
         <button class="nav-btn" data-page="history" title="History"><img src="/assets/icon-history.svg" alt=""/><span class="nav-label">History</span></button>
         <button class="nav-btn" data-page="chat" title="AI tutor"><img src="/assets/icon-chat.svg" alt=""/><span class="nav-label">AI tutor</span></button>
       </nav>
-      <div class="rail-bottom"><span class="online-dot"></span><span>Guest access</span></div>
+      <div class="rail-bottom"><span class="online-dot"></span><span>Farmer access</span></div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <a class="mobile-brand" href="#home"><span>✳</span> SEED.ai</a>
-        <div class="topbar-note"><span class="location-icon">⌖</span> North West <span class="muted">· Kano &amp; Kaduna</span></div>
+        <a class="mobile-brand" href="#home"><img src="/assets/brand-leaf.svg" alt="" /> SEED.ai</a>
+        
         <div class="topbar-actions">
-          <span id="mode-pill" class="mode-pill"><span class="online-dot"></span> Demo mode</span>
-          <button id="role-toggle" class="role-toggle" aria-label="Choose demo role"><span class="avatar">F</span><span id="role-name">Farmer</span><span class="chevron">⌄</span></button>
+          <span id="mode-pill" class="mode-pill">Seed.ai</span>
+          <button id="role-toggle" class="role-toggle" aria-label="Account menu"><span class="avatar">F</span><span id="role-name">Farmer</span><span class="chevron">⌄</span></button>
           <div id="role-menu" class="role-menu hidden" role="menu">
-            <button data-role="Farmer">🌱 &nbsp; Farmer <small>Continue without signing up</small></button>
-            <button data-role="Agro-dealer">🧺 &nbsp; Agro-dealer <small>Preview dealer tools</small></button>
-            <button data-role="Extension worker">🧑🏽‍🌾 &nbsp; Extension worker <small>Preview field reporting</small></button>
-            <button data-page="profile">♙ &nbsp; My profile <small>Edit this browser's demo profile</small></button>
+            <button data-role="Farmer"><img src="/assets/icon-farmer.svg" alt=""/> Farmer <small>Continue without signing up</small></button>
+            <button data-role="Agro-dealer"><img src="/assets/icon-shop.svg" alt=""/> Agro-dealer <small>Open your dealer account</small></button>
+            <button data-role="Extension worker"><img src="/assets/icon-team.svg" alt=""/> Extension worker <small>Open your extension account</small></button>
+            <button data-page="profile"><img src="/assets/icon-records.svg" alt=""/> My profile <small>Manage your profile</small></button>
             <a href="/welcome">Welcome &amp; sign in</a>
           </div>
         </div>
