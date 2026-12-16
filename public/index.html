@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/scan.css" />
 </head>
@@ -37,6 +38,8 @@
             <button data-role="Farmer">🌱 &nbsp; Farmer <small>Continue without signing up</small></button>
             <button data-role="Agro-dealer">🧺 &nbsp; Agro-dealer <small>Preview dealer tools</small></button>
             <button data-role="Extension worker">🧑🏽‍🌾 &nbsp; Extension worker <small>Preview field reporting</small></button>
+            <button data-page="profile">♙ &nbsp; My profile <small>Edit this browser's demo profile</small></button>
+            <a href="/welcome">Welcome &amp; sign in</a>
           </div>
         </div>
       </header>
@@ -46,6 +49,9 @@
   </div>
   <div id="modal-root"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/vendor/zxing-library/umd/index.min.js" defer></script>
+  <script src="/vendor/zxing-browser/umd/zxing-browser.min.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>
