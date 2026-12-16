@@ -53,7 +53,8 @@ const server = http.createServer(async (req,res) => {
       return send(res,200,{answer,mode:answer?'live':'demo'});
     }
     if (url.pathname.startsWith('/api/')) return send(res,404,{error:'API route not found.'});
-    const requested = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
+    const routes = { '/':'landing.html', '/app':'index.html', '/app/':'index.html' };
+    const requested = routes[url.pathname] || decodeURIComponent(url.pathname.slice(1));
     const target = resolve(publicDir,requested);
     const rel = relative(publicDir,target);
     if (rel.startsWith('..') || isAbsolute(rel)) return send(res,403,'Forbidden','text/plain');
