@@ -13,7 +13,7 @@ try {
   }
 } catch {}
 const port = Number(process.env.PORT || 3000);
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ico':'image/x-icon' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ico':'image/x-icon', '.json':'application/json; charset=utf-8', '.woff':'font/woff', '.woff2':'font/woff2' };
 
 function send(res, status, data, type='application/json; charset=utf-8') {
   res.writeHead(status, { 'content-type': type, 'cache-control':'no-store', 'x-content-type-options':'nosniff' });
@@ -53,10 +53,23 @@ const server = http.createServer(async (req,res) => {
       return send(res,200,{answer,mode:answer?'live':'demo'});
     }
     if (url.pathname.startsWith('/api/')) return send(res,404,{error:'API route not found.'});
-    const routes = { '/':'landing.html', '/app':'index.html', '/app/':'index.html' };
-    const requested = routes[url.pathname] || decodeURIComponent(url.pathname.slice(1));
-    const target = resolve(publicDir,requested);
-    const rel = relative(publicDir,target);
+    if (url.pathname === '/' || url.pathname === '/landing.html') {
+      return send(res,200,await readFile(join(publicDir,'landing.html')),mime['.html']);
+    }
+    if (url.pathname === '/welcome' || url.pathname === '/account') {
+      return send(res,200,await readFile(join(publicDir,'flow.html')),mime['.html']);
+    }
+    const vendor = [
+      ['/vendor/leaflet/','leaflet/dist/'],
+      ['/vendor/zxing-browser/','@zxing/browser/'],
+      ['/vendor/zxing-library/','@zxing/library/']
+    ].find(([prefix]) => url.pathname.startsWith(prefix));
+    const baseDir = vendor ? join(root,'node_modules',vendor[1]) : publicDir;
+    const requested = vendor
+      ? decodeURIComponent(url.pathname.slice(vendor[0].length))
+      : ({ '/app':'index.html', '/app/':'index.html', '/landing.css':'landing.css' }[url.pathname] || decodeURIComponent(url.pathname.slice(1)));
+    const target = resolve(baseDir,requested);
+    const rel = relative(baseDir,target);
     if (rel.startsWith('..') || isAbsolute(rel)) return send(res,403,'Forbidden','text/plain');
     const info = await stat(target).catch(()=>null); if (!info?.isFile()) return send(res,404,'Not found','text/plain');
     send(res,200,await readFile(target),mime[extname(target).toLowerCase()] || 'application/octet-stream');
