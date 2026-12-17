@@ -10,6 +10,9 @@ const state = {
   scanType:'tag', cropPhotoFile:null, cropPhotoUrl:null, aiReady:false, reportStep:1, reportDraft:JSON.parse(localStorage.getItem('seed-report-draft')||'{}')
 };
 const contacts = [];
+// Initialize camera state before the first render so a UI setup error cannot
+// leave these bindings in the temporal dead zone when a navigation button is clicked.
+let tagCameraStream=null,tagCameraControls=null,cropCameraStream=null;
 
 const navNames = {home:'Seed & supplier overview',scan:'Seed & crop scanner',map:'Find local support',history:'Your activity history',report:'Field reports',chat:'Your farming tutor',profile:'Profile & settings'};
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -62,7 +65,7 @@ function wirePage(){
   $$('[data-contact]').forEach(b=>b.onclick=()=>contactPrompt(b.dataset.contact));
   $$('[data-prompt]').forEach(b=>b.onclick=()=>{setPage('chat');setTimeout(()=>sendChat(b.dataset.prompt),0);});
   $$('[data-action="report"]').forEach(b=>b.onclick=reportModal);
-  $('[data-scan]').forEach(b=>b.onclick=()=>{if(state.scanType==='crop'&&b.dataset.scan!=='crop'){state.cropPhotoFile=null;if(state.cropPhotoUrl)URL.revokeObjectURL(state.cropPhotoUrl);state.cropPhotoUrl=null;}state.scanType=b.dataset.scan;render();});
+  $$('[data-scan]').forEach(b=>b.onclick=()=>{if(state.scanType==='crop'&&b.dataset.scan!=='crop'){state.cropPhotoFile=null;if(state.cropPhotoUrl)URL.revokeObjectURL(state.cropPhotoUrl);state.cropPhotoUrl=null;}state.scanType=b.dataset.scan;render();});
   const tagForm=$('#tag-form');if(tagForm)tagForm.onsubmit=e=>{e.preventDefault();lookupTag($('#tag-code').value);};
   const qrUpload=$('#qr-upload');if(qrUpload)qrUpload.onclick=()=>$('#qr-file').click();
   const qrFile=$('#qr-file');if(qrFile)qrFile.onchange=async()=>{if(!qrFile.files[0])return;try{const file=qrFile.files[0];let value='';if('BarcodeDetector'in window){const bitmap=await createImageBitmap(file);const codes=await new BarcodeDetector({formats:['qr_code']}).detect(bitmap);value=codes[0]?.rawValue||'';}if(!value&&window.ZXingBrowser?.BrowserQRCodeReader){const url=URL.createObjectURL(file);try{const reader=new ZXingBrowser.BrowserQRCodeReader();const result=await reader.decodeFromImageUrl(url);value=result?.getText?.()||'';}finally{URL.revokeObjectURL(url);}}if(!value)throw new Error('No QR code found. Try a clearer image or type the printed tag number.');$('#tag-code').value=value;lookupTag(value);}catch(e){toast(e.message||'Could not read that QR image.');}};
@@ -97,7 +100,6 @@ const result=$('#tag-result');
 result.innerHTML='<article class="tag-result found"><span class="result-status">Tag identifier read</span><h3>'+esc(normalized)+'</h3><p>This reads the code text; it does not confirm a lot’s certification. Compare the printed details with official records.</p><a class="source-link" href="https://www.seedportal.org.ng/seedcompany.php?display=state" target="_blank" rel="noopener">Search registered seed companies ↗</a></article>'; 
 state.history.unshift(activity('scan','Seed tag identifier read',normalized));save();
 }
-let tagCameraStream=null,tagCameraControls=null,cropCameraStream=null;
 async function openTagCamera(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera access needs HTTPS or localhost. Choose a QR image or enter the tag number.');return;}
   $('#modal-root').innerHTML=`<div class="modal-backdrop" data-camera-close="true"><section class="modal camera-modal" role="dialog" aria-modal="true" aria-labelledby="camera-title"><button class="modal-x" data-camera-close="true" aria-label="Close camera">×</button><span class="eyebrow">SEED TAG SCANNER</span><h2 id="camera-title">Hold the QR code in view</h2><p class="modal-copy">Allow camera access to read the code.</p><video id="tag-video" class="camera-view" autoplay muted playsinline></video><p id="camera-status" class="camera-status">Starting camera…</p><div class="modal-actions"><button class="btn btn-quiet" data-camera-close="true">Cancel</button></div></section></div>`;
