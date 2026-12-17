@@ -4,3 +4,18 @@
 h1,h2,h3{letter-spacing:0}.hero-copy>p,.intro-text,.story-copy>p,.network-copy>p{line-height:1.65}
 .map-pin img{display:block;width:25px;height:25px}.aud-emoji img{display:block;width:34px;height:34px}
 .avatar-stack i{display:grid;place-items:center}.avatar-stack img{width:18px;height:18px;object-fit:contain}.step-icon img{width:22px;height:22px;object-fit:contain}
+/* Organic farmer photography supplied for Seed.ai */
+.hero-art{height:430px;position:relative;display:block;overflow:hidden;border-radius:5px;transform:none;box-shadow:0 24px 60px #07170d55}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%}
+.hero-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#102c1820 40%,#102c1870 100%)}
+.hero-art .art-note,.hero-art .art-stamp{z-index:2}
+.hero-art .art-note{bottom:26px;right:20px}
+.hero-art .art-stamp{top:22px;left:22px}
+.closing-art{height:320px;position:relative;overflow:hidden;border-radius:5px;background:#264932}
+.closing-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.closing-caption{position:absolute;right:18px;bottom:18px;width:auto;height:auto;padding:13px 16px;border:1px solid #ffffff8a;border-radius:3px;background:#173623b8;color:#fff;font-size:9px;letter-spacing:.12em;transform:none}
+.site-footer{grid-template-columns:auto 54px minmax(170px,1fr) auto}
+.footer-photo{display:block;width:48px;height:48px;overflow:hidden;border:2px solid #ffffff55;border-radius:50%}
+.footer-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+@media(max-width:900px){.site-footer{grid-template-columns:auto 50px 1fr}.site-footer .footer-links{grid-column:1/-1;grid-row:2}.site-footer>small{grid-row:3}}
+@media(max-width:650px){.hero-art{height:290px;margin:24px 0 0;transform:none}.art-note{right:10px;bottom:14px}.art-stamp{left:10px;top:10px}.closing-art{height:230px}.site-footer{display:flex;align-items:flex-start;flex-direction:column}.footer-photo{width:54px;height:54px}.site-footer>small{width:100%}}

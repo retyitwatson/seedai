@@ -3,3 +3,7 @@
 .flow-card h2,.brand-message h1{letter-spacing:0;line-height:1.2}.flow-card .lead,.brand-message p{line-height:1.65}
 .role-icon img{display:block;width:24px;height:24px}
 .brand-list span img{width:16px;height:16px;object-fit:contain;filter:brightness(0) saturate(100%) invert(82%) sepia(15%) saturate(640%) hue-rotate(78deg) brightness(98%)}.role-icon img{width:19px;height:19px;object-fit:contain}
+/* Farmer photographs replace decorative illustrations on account screens */
+.field-art{inset:0;height:auto;opacity:1;z-index:0;mask-image:none;background-image:linear-gradient(90deg,#173623 0%,#173623d9 30%,#17362340 100%),var(--field-photo);background-size:cover;background-position:center 40%}
+.brand-panel>.brand-row,.brand-panel>.brand-message{position:relative;z-index:1}
+@media(max-width:760px){.field-art{display:block;inset:0 0 0 auto;width:46%;height:auto;opacity:.78;background-image:linear-gradient(90deg,#173623 0%,#17362388 40%,#17362320 100%),var(--field-photo);background-position:center 38%}.brand-panel{overflow:hidden}.brand-message{max-width:74%}}

@@ -14,3 +14,5 @@
 h1,h2,h3,.page-heading h1,.panel h2,.panel-header h2{letter-spacing:0}body{font-family:Inter,Arial,sans-serif;line-height:1.5}.page-heading h1{font-size:clamp(1.6rem,2vw,2rem);line-height:1.2}.page-heading p{font-size:14px;line-height:1.6}.panel-header p,.panel p{line-height:1.55}.mode-pill{font-size:11px;letter-spacing:0}
 /* Supplied Seed.ai icon set */
 .role-menu button>img{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin:0 8px 0 2px}.role-menu button{align-items:center}.brand-mark img,.mobile-brand img{width:22px;height:22px;object-fit:contain}.brand-mark img{width:27px;height:27px}.
+/* Space the extension report shortcut alongside farmer navigation on phones */
+@media(max-width:640px){.rail-nav .nav-btn{flex:1;width:auto;min-width:0;max-width:56px}.nav-label{font-size:7px}.role-toggle.hidden{display:none!important}}
