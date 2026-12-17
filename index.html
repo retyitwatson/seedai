@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#173623" />
+  <meta name="description" content="Seed.ai connects Nigerian farmers with trusted local agricultural support." />
+  <title>Seed.ai — Grow with confidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/scan.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Main navigation">
+      <a class="brand-mark" href="#home" aria-label="Seed.ai home"><img src="/assets/brand-leaf.svg" alt="" /></a>
+      <nav class="rail-nav">
+        <button class="nav-btn active" data-page="home" title="Home"><img src="/assets/icon-home.svg" alt=""/><span class="nav-label">Home</span></button>
+        <button class="nav-btn" data-page="scan" title="Scanner"><img src="/assets/icon-scan.svg" alt=""/><span class="nav-label">Scanner</span></button>
+        <button class="nav-btn" data-page="map" title="Map"><img src="/assets/icon-map.svg" alt=""/><span class="nav-label">Map</span></button>
+        <button class="nav-btn" data-page="history" title="History"><img src="/assets/icon-history.svg" alt=""/><span class="nav-label">History</span></button>
+        <button class="nav-btn hidden" data-page="report" title="Reports"><img src="/assets/icon-records.svg" alt=""/><span class="nav-label">Reports</span></button>
+        <button class="nav-btn" data-page="chat" title="AI tutor"><img src="/assets/icon-chat.svg" alt=""/><span class="nav-label">AI tutor</span></button>
+      </nav>
+      <div class="rail-bottom"><span class="online-dot"></span><span>Farmer access</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <a class="mobile-brand" href="#home"><img src="/assets/brand-leaf.svg" alt="" /> SEED.ai</a>
+        
+        <div class="topbar-actions">
+          <span id="mode-pill" class="mode-pill">Seed.ai</span>
+          <button id="role-toggle" class="role-toggle" aria-label="Account menu"><span class="avatar">F</span><span id="role-name">Farmer</span><span class="chevron">⌄</span></button>
+          <div id="role-menu" class="role-menu hidden" role="menu">
+            <button data-role="Farmer"><img src="/assets/icon-farmer.svg" alt=""/> Farmer <small>Continue without signing up</small></button>
+            <button data-role="Agro-dealer"><img src="/assets/icon-shop.svg" alt=""/> Agro-dealer <small>Open your dealer account</small></button>
+            <button data-role="Extension worker"><img src="/assets/icon-team.svg" alt=""/> Extension worker <small>Open your extension account</small></button>
+            <button data-page="profile"><img src="/assets/icon-records.svg" alt=""/> My profile <small>Manage your profile</small></button>
+            <a href="/welcome">Welcome &amp; sign in</a>
+          </div>
+        </div>
+      </header>
+
+      <div id="page-content" class="page-content"></div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/vendor/zxing-library/umd/index.min.js" defer></script>
+  <script src="/vendor/zxing-browser/umd/zxing-browser.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
