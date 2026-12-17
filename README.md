@@ -27,10 +27,10 @@ The scanner reads QR text and provides a label checklist. It does not confirm se
 
 Profiles and reports are stored in the current browser. Add a backend and identity provider before relying on accounts or shared records. The map requires a maintained directory of verified local contacts.
 
-The tutor and crop photo review use the `/api/chat` and `/api/diagnose` routes. Configure `OPENAI_API_KEY` in the server environment to enable live AI responses; without it, the app returns general guidance.
+The tutor and crop photo review use the `/api/chat` and `/api/diagnose` routes. Configure `GEMINI_API_KEY` in the server environment to enable AI responses. The server uses Gemini's OpenAI-compatible chat endpoint and defaults to the multimodal `gemini-3.5-flash-lite` model, which supports both text and images. Without the key, those tools report that the service is unavailable instead of showing repeated generic answers. Chat requests include recent conversation context; crop photos are resized and sent as image input for visual review.
 
 Camera and browser location require HTTPS or `localhost`, plus visitor permission. QR reading uses ZXing or the browser's `BarcodeDetector`. The map uses OpenStreetMap tiles and attribution.
 
 ## Deploy on Render
 
-The included `render.yaml` runs `npm install` and `node server.mjs`. Connect the repository to a Render web service and deploy the intended branch. Set `OPENAI_API_KEY` in Render's Environment settings only if live AI responses are needed.
+The included `render.yaml` runs `npm install` and `node server.mjs`. Connect the repository to a Render web service and deploy the intended branch. In the Render service, open **Environment**, add `GEMINI_API_KEY` as a secret environment variable, and redeploy. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`. Keep the key in Render’s environment settings; never commit it to GitHub or put it in frontend files. Gemini free-tier quotas are limited and may vary by project; check the active limits in Google AI Studio.
