@@ -25,13 +25,22 @@ async function bodyJson(req) {
   return JSON.parse(raw || '{}');
 }
 
-async function askAI({system, prompt, image}) {
-  if (!process.env.OPENAI_API_KEY) return null;
-  const content = [{ type:'text', text:prompt }];
-  if (image && /^data:image\/(png|jpeg|webp);base64,/.test(image)) content.push({ type:'image_url', image_url:{url:image, detail:'low'} });
+async function askAI({system, prompt, image, history=[]}) {
+  if (!process.env.OPENAI_API_KEY) throw new Error('AI service is not configured.');
+  const userContent = [{ type:'text', text:prompt }];
+  if (image) {
+    if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)) throw new Error('Image must be a PNG, JPEG, or WebP photo.');
+    userContent.push({ type:'image_url', image_url:{url:image, detail:'high'} });
+  }
+  const messages = [
+    {role:'system',content:system},
+    ...history.slice(-8).filter(item=>item && ['user','assistant'].includes(item.role) && typeof item.content==='string')
+      .map(item=>({role:item.role,content:item.content.slice(0,1800)})),
+    {role:'user',content:image?userContent:prompt}
+  ];
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method:'POST', headers:{ authorization:`Bearer ${process.env.OPENAI_API_KEY}`, 'content-type':'application/json' },
-    body:JSON.stringify({ model:process.env.OPENAI_MODEL || 'gpt-4.1-mini', temperature:0.3, max_tokens:600, messages:[{role:'system',content:system},{role:'user',content}] })
+    body:JSON.stringify({ model:process.env.OPENAI_MODEL || 'gpt-4.1-mini', temperature:0.6, max_tokens:700, messages })
   });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error?.message || 'AI service request failed');
@@ -41,16 +50,20 @@ async function askAI({system, prompt, image}) {
 const server = http.createServer(async (req,res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-    if (url.pathname === '/api/status' && req.method === 'GET') return send(res,200,{ aiReady:Boolean(process.env.OPENAI_API_KEY), mode:process.env.OPENAI_API_KEY?'live':'demo' });
+    if (url.pathname === '/api/status' && req.method === 'GET') return send(res,200,{ aiReady:Boolean(process.env.OPENAI_API_KEY) });
     if (url.pathname === '/api/chat' && req.method === 'POST') {
-      const {message} = await bodyJson(req); if (!message?.trim()) return send(res,400,{error:'Write a question first.'});
-      const answer = await askAI({system:'You are Seed.ai, a supportive agricultural learning tutor for farmers in Nigeria. Give practical, clear advice. Ask for a photo or more context when needed. Do not claim certainty about diagnoses, chemical safety, seed certification, or Nigerian law. Encourage contacting a local extension worker for high-risk decisions. Keep answers concise.',prompt:message.trim().slice(0,4000)});
-      return send(res,200,{answer,mode:answer?'live':'demo'});
+      const {message,history=[]} = await bodyJson(req); if (!message?.trim()) return send(res,400,{error:'Write a question first.'});
+      if (!process.env.OPENAI_API_KEY) return send(res,503,{error:'The tutor is unavailable right now. Please try again later.'});
+      const answer = await askAI({system:'You are Seed.ai, a supportive agricultural learning tutor for farmers in Nigeria. Use the recent conversation for context, answer the latest question directly, and avoid repeating previous advice unless it is needed. Give practical, clear guidance in plain language. Ask one focused follow-up question when important details are missing. Do not claim certainty about diagnoses, chemical safety, seed certification, or Nigerian law. Encourage contacting a local extension worker for high-risk decisions.',prompt:message.trim().slice(0,4000),history:Array.isArray(history)?history:[]});
+      if (!answer?.trim()) return send(res,502,{error:'The tutor could not produce an answer. Please try again.'});
+      return send(res,200,{answer});
     }
     if (url.pathname === '/api/diagnose' && req.method === 'POST') {
       const {image,crop} = await bodyJson(req); if (!image) return send(res,400,{error:'Add a crop photo to continue.'});
-      const answer = await askAI({system:'You are an agricultural vision assistant helping Nigerian farmers. Inspect the crop image and describe only visible signs. Give a tentative observation, possible causes, and safe next steps. State uncertainty; never present an image assessment as a confirmed diagnosis. Avoid recommending pesticide doses. Suggest contacting an extension worker when damage is severe.',prompt:`Crop reported by user: ${String(crop||'unknown crop').slice(0,100)}. Describe visible signs and practical next steps.`,image});
-      return send(res,200,{answer,mode:answer?'live':'demo'});
+      if (!process.env.OPENAI_API_KEY) return send(res,503,{error:'Crop photo analysis is unavailable right now. Please try again later.'});
+      const answer = await askAI({system:'You are an agricultural vision assistant helping Nigerian farmers. Inspect the attached photo itself and base your answer on visible evidence. If the plant or symptoms are not visible, say so and ask for a clearer, closer photo. Return four short labeled parts: What I can see; Possible causes (uncertain); What to check next; Safe next steps. Distinguish observations from guesses. Never claim a confirmed diagnosis or recommend pesticide doses. Suggest contacting an extension worker when damage is severe.',prompt:`Crop reported by the user: ${String(crop||'not specified').slice(0,100)}. Carefully inspect the image and explain what the visible evidence suggests.`,image});
+      if (!answer?.trim()) return send(res,502,{error:'The photo could not be assessed. Please try a clearer image.'});
+      return send(res,200,{answer});
     }
     if (url.pathname.startsWith('/api/')) return send(res,404,{error:'API route not found.'});
     if (url.pathname === '/' || url.pathname === '/landing.html') {
